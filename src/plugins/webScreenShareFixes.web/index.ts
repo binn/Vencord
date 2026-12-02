@@ -124,10 +124,10 @@ export default definePlugin({
             ]
         },
         {
-            find: 'case"video":(',
+            find: "Unable to find a unique rtx SSRC",
             predicate: () => settings.store.betterCodecs,
             replacement: {
-                match: /\i\?\[(\i\.\i)\.H265,\i\.\i\.H264,\i\.\i\.VP8,\i\.\i\.VP9\]:\[\i\.\i\.H264,\i\.\i\.VP8,\i\.\i\.VP9\]/,
+                match: /(?<=case"video":\(?)(?:\i\?\[[^\]]+?\]:)?\[(\i\.\i)\.H264,[^\]]+?\]/,
                 replace: '["AV1",$1.VP9,$1.H264,$1.VP8]'
             }
         },

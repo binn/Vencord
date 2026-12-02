@@ -10,8 +10,9 @@ import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { Guild } from "@vencord/discord-types";
 import { Menu } from "@webpack/common";
+import type { ComponentType } from "react";
 
-import { openGuildInfoModal } from "./GuildInfoModal";
+import { openGuildInfoModal, setFriendRow } from "./GuildInfoModal";
 
 const makePatch: (showIcon: boolean) => NavContextMenuPatchCallback = showIcon => (children, { guild }: { guild: Guild; }) => {
     const group = findGroupChildrenByChildId("privacy", children);
@@ -33,6 +34,20 @@ export default definePlugin({
     authors: [Devs.Ven, Devs.Nuckyz],
     dependencies: ["DynamicImageModalAPI"],
     searchTerms: ["guild", "info", "ServerProfile"],
+
+    patches: [
+        {
+            find: ".MUTUAL_FRIENDS_LIST})",
+            replacement: {
+                match: /function(?: (\i))?\(\i\)\{(?=let\{user:\i,status:\i,guildId:\i,channelId:\i,onSelect:)/,
+                replace: (match, functionName) => functionName ? `$self.FriendRow=${functionName};${match}` : `$self.FriendRow=${match}`
+            }
+        }
+    ],
+
+    set FriendRow(component: ComponentType<any>) {
+        setFriendRow(component);
+    },
 
     contextMenus: {
         "guild-context": makePatch(false),
