@@ -151,7 +151,19 @@ export async function transcribe(_e: IpcMainInvokeEvent, req: TranscribeRequest)
     return strip(res);
 }
 
-const strip = (r: TranscribeResult & { status?: number; }): TranscribeResult => ("error" in r ? { error: r.error } : { text: r.text });
+const strip = (r: TranscribeResult & { status?: number; }): TranscribeResult => ("error" in r ? { error: r.error } : { text: cleanTranscript(r.text) });
+
+/**
+ * Removes markup some models put in the transcript: special tokens like `<|speaker:0|>` or
+ * `<|en|>` (fish-audio, Whisper-style models), then tidies the spacing they leave behind.
+ */
+function cleanTranscript(text: string) {
+    return text
+        .replace(/<\|[^|<>]{0,40}\|>/g, " ")
+        .replace(/[ \t]{2,}/g, " ")
+        .replace(/ *\n */g, "\n")
+        .trim();
+}
 
 async function send(req: TranscribeRequest, call: { url: string; body: object; text(body: any): unknown; }): Promise<TranscribeResult & { status?: number; }> {
     try {
