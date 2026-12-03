@@ -250,7 +250,18 @@ const LeftMicButton = ErrorBoundary.wrap(({ channel, type }: { channel: { id: st
     const { buttonPosition } = settings.use(["buttonPosition"]);
     if (buttonPosition !== "left" || !channel || !CHAT_INPUTS.includes(type?.analyticsName ?? "")) return null;
     return (
-        <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", height: 44, marginLeft: -6, marginRight: 2 }}>
+        // Same box as Discord's own button row (.buttons): one text-line tall, icons centred, and
+        // sticky so it stays put when the message grows to several lines. Pulled toward the +,
+        // with the + button's 10px gap before the text.
+        <div style={{
+            display: "flex",
+            alignItems: "center",
+            height: "var(--custom-channel-textarea-text-area-height)",
+            position: "sticky",
+            top: 0,
+            marginInlineStart: -14,
+            marginInlineEnd: 10,
+        }}>
             <MicButton channelId={channel.id} />
         </div>
     );
