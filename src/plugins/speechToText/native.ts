@@ -41,13 +41,21 @@ export async function readRecording(_e: IpcMainInvokeEvent, filePath: string): P
 // ---- which models are transcription models ----------------------------------
 
 let sttModels: { ids: Set<string>; at: number; } | null = null;
+/** Models OpenRouter told us (via a 400) are transcription models, though the list didn't have them. */
+const learned = new Set<string>();
+
+/** "fish-audio/transcribe-2-pro:free" → "fish-audio/transcribe-2-pro". Variants share the base model's endpoint. */
+const baseModel = (model: string) => model.replace(/:[\w-]+$/, "");
 
 /**
- * Ids of OpenRouter's transcription models, cached for a few hours. The list endpoint needs no
- * key. If it can't be reached, fall back to the model name: transcription models are named
- * like "whisper" or "transcribe".
+ * Is this a transcription model? Any of: it's in OpenRouter's public list (cached a few hours,
+ * no key needed), its name says so ("whisper", "transcribe"), or OpenRouter already told us.
+ * The list leaves out some models (new ones, `:free` variants, private ones), so it can't be
+ * the only test.
  */
 async function isTranscriptionModel(model: string): Promise<boolean> {
+    const base = baseModel(model);
+    if (learned.has(base) || /whisper|transcri/i.test(base)) return true;
     if (!sttModels || Date.now() - sttModels.at > MODEL_LIST_TTL_MS) {
         try {
             const res = await fetch(`${API}/audio/transcriptions/models`, { signal: AbortSignal.timeout(10_000) });
@@ -55,7 +63,7 @@ async function isTranscriptionModel(model: string): Promise<boolean> {
             if (res.ok && Array.isArray(body?.data)) sttModels = { ids: new Set(body.data.map((m: any) => m.id)), at: Date.now() };
         } catch { /* fall through to the name check */ }
     }
-    return sttModels?.ids.has(model) ?? /whisper|transcri/i.test(model);
+    return !!sttModels?.ids.has(base);
 }
 
 // ---- transcribe -------------------------------------------------------------
@@ -126,10 +134,26 @@ function chatRequest(req: TranscribeRequest) {
     };
 }
 
+/** OpenRouter's 400 for a transcription model sent to chat/completions. */
+const WRONG_ENDPOINT = /transcription model|audio\/transcriptions/i;
+
 export async function transcribe(_e: IpcMainInvokeEvent, req: TranscribeRequest): Promise<TranscribeResult> {
     if (!req.apiKey) return { error: "No OpenRouter API key set (Vencord → Plugins → SpeechToText)." };
 
-    const call = await isTranscriptionModel(req.model) ? transcriptionRequest(req) : chatRequest(req);
+    const useStt = await isTranscriptionModel(req.model);
+    const res = await send(req, useStt ? transcriptionRequest(req) : chatRequest(req));
+    // The model wasn't recognised but OpenRouter says it's a transcription model: remember that
+    // and retry once on the right endpoint.
+    if (!useStt && "error" in res && res.status === 400 && WRONG_ENDPOINT.test(res.error)) {
+        learned.add(baseModel(req.model));
+        return strip(await send(req, transcriptionRequest(req)));
+    }
+    return strip(res);
+}
+
+const strip = (r: TranscribeResult & { status?: number; }): TranscribeResult => ("error" in r ? { error: r.error } : { text: r.text });
+
+async function send(req: TranscribeRequest, call: { url: string; body: object; text(body: any): unknown; }): Promise<TranscribeResult & { status?: number; }> {
     try {
         const res = await fetch(call.url, {
             method: "POST",
@@ -143,7 +167,7 @@ export async function transcribe(_e: IpcMainInvokeEvent, req: TranscribeRequest)
         });
 
         const body: any = await res.json().catch(() => ({}));
-        if (!res.ok) return { error: describeError(res.status, res.statusText, body) };
+        if (!res.ok) return { error: describeError(res.status, res.statusText, body), status: res.status };
         const text = call.text(body);
         if (typeof text !== "string") return { error: `Model ${req.model} returned no text (is it a transcription model or a chat model that accepts audio input?)` };
         return { text: text.trim() };
