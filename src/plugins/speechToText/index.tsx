@@ -17,6 +17,7 @@
 import { ChatBarButton, ChatBarButtonFactory } from "@api/ChatButtons";
 import { showNotification } from "@api/Notifications";
 import { definePluginSettings } from "@api/Settings";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import { sendMessage } from "@utils/discord";
 import { Logger } from "@utils/Logger";
@@ -52,6 +53,14 @@ const settings = definePluginSettings({
         type: OptionType.BOOLEAN,
         description: "Send the transcript right away instead of putting it in the message box for review.",
         default: false,
+    },
+    buttonPosition: {
+        type: OptionType.SELECT,
+        description: "Where the mic button goes.",
+        options: [
+            { label: "Next to the + (upload) button", value: "left", default: true },
+            { label: "With the other chat bar buttons, on the right", value: "right" },
+        ],
     },
     maxSeconds: {
         type: OptionType.SLIDER,
@@ -201,7 +210,8 @@ const TOOLTIPS: Record<Phase, string> = {
     transcribing: "Transcribing…",
 };
 
-const SpeechButton: ChatBarButtonFactory = ({ isAnyChat, channel }) => {
+/** The mic button itself; used on the right (chat bar API) or on the left (patch), per settings. */
+function MicButton({ channelId }: { channelId: string; }) {
     const [, rerender] = useState(0);
     useEffect(() => {
         const l = () => rerender(n => n + 1);
@@ -209,13 +219,12 @@ const SpeechButton: ChatBarButtonFactory = ({ isAnyChat, channel }) => {
         return () => void listeners.delete(l);
     }, []);
 
-    if (!isAnyChat) return null;
     const busy = phase === "starting" || phase === "transcribing";
     return (
         <ChatBarButton
             tooltip={TOOLTIPS[phase]}
             onClick={() => {
-                if (phase === "idle") startRecording(channel.id);
+                if (phase === "idle") startRecording(channelId);
                 else if (phase === "recording") stopRecording();
             }}
         >
@@ -224,13 +233,51 @@ const SpeechButton: ChatBarButtonFactory = ({ isAnyChat, channel }) => {
             </span>
         </ChatBarButton>
     );
+}
+
+/** Right side: Vencord's chat bar button API. Hidden when the button is set to sit on the left. */
+const SpeechButton: ChatBarButtonFactory = ({ isAnyChat, channel }) => {
+    const { buttonPosition } = settings.use(["buttonPosition"]);
+    if (!isAnyChat || buttonPosition !== "right") return null;
+    return <MicButton channelId={channel.id} />;
 };
+
+/** Only the main chat box and the thread/sidebar one, the same chats the right-side button uses. */
+const CHAT_INPUTS = ["normal", "sidebar"];
+
+/** Left side: rendered by the patch right after Discord's + button. */
+const LeftMicButton = ErrorBoundary.wrap(({ channel, type }: { channel: { id: string; }; type: { analyticsName?: string; }; }) => {
+    const { buttonPosition } = settings.use(["buttonPosition"]);
+    if (buttonPosition !== "left" || !channel || !CHAT_INPUTS.includes(type?.analyticsName ?? "")) return null;
+    return (
+        <div style={{ display: "flex", alignItems: "center", alignSelf: "flex-start", height: 44, marginLeft: -6, marginRight: 2 }}>
+            <MicButton channelId={channel.id} />
+        </div>
+    );
+}, { noop: true });
 
 export default definePlugin({
     name: "SpeechToText",
     description: "Mic button in the chat bar: speak, and the transcript (via an OpenRouter audio model) lands in your message box.",
     authors: [Devs.binn],
     settings,
+
+    // Discord's chat input renders the + (upload) button, then the text box, as siblings in one
+    // row. Insert the mic between them. The match anchors on the upload area that sits just
+    // before, which hands us the channel and chat-input type variables.
+    patches: [
+        {
+            find: 'location:"ChannelTextAreaContainer"',
+            replacement: {
+                match: /(hideAttachmentArea\?null:\(0,\i\.jsx\)\(\i\.\i,\{channelId:(\i)\.id,type:(\i),.{0,800}?\.Fragment,\{children:\[)(\i),/,
+                replace: "$1$4,$self.renderLeftButton($2,$3),",
+            },
+        },
+    ],
+
+    renderLeftButton(channel: { id: string; }, type: { analyticsName?: string; }) {
+        return <LeftMicButton channel={channel} type={type} />;
+    },
 
     chatBarButton: {
         icon: () => <MicIcon />,
