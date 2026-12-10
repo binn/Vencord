@@ -21,9 +21,9 @@
  */
 
 import { rmSync, writeFileSync } from "node:fs";
-import { readFile as readFileAsync, stat } from "node:fs/promises";
+import { mkdir, readFile as readFileAsync, realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
-import { basename, isAbsolute, join } from "node:path";
+import { basename, isAbsolute, join, relative, sep } from "node:path";
 
 import { app, IpcMainInvokeEvent } from "electron";
 
@@ -256,14 +256,37 @@ export function respond(_e: IpcMainInvokeEvent, internalId: number, payload: Gat
 
 const MAX_FILE_BYTES = 500 * 1024 * 1024;
 
-/** Reads a local file for an attachment. Absolute paths to regular files only. */
-export async function readFile(_e: IpcMainInvokeEvent, path: string): Promise<{ name: string; data: Uint8Array; } | { error: string; }> {
+/** Where `path` attachments may come from when the Attachment folder setting is empty. */
+const DEFAULT_ATTACHMENT_FOLDER = join(homedir(), "ClientGateway", "uploads");
+
+/** The folder `path` attachments are confined to: the setting if set, else the default (created on first use). */
+export async function attachmentFolder(_e: IpcMainInvokeEvent, setting: string): Promise<string> {
+    const custom = typeof setting === "string" ? setting.trim() : "";
+    if (custom) return custom;
+    await mkdir(DEFAULT_ATTACHMENT_FOLDER, { recursive: true }).catch(() => { });
+    return DEFAULT_ATTACHMENT_FOLDER;
+}
+
+/**
+ * Reads a local file for an attachment. Only regular files inside the attachment folder are allowed,
+ * so a caller (or an agent tricked by a message it read) can't upload arbitrary files from this PC.
+ * Symlinks and `..` are resolved before the check.
+ */
+export async function readFile(e: IpcMainInvokeEvent, path: string, folderSetting: string): Promise<{ name: string; data: Uint8Array; } | { error: string; }> {
     if (typeof path !== "string" || !isAbsolute(path)) return { error: "path must be absolute" };
+    if (path.startsWith("\\\\") || path.startsWith("//")) return { error: "network paths are not allowed" };
+    const folder = await attachmentFolder(e, folderSetting);
+    if (!isAbsolute(folder)) return { error: "the Attachment folder setting must be an absolute path" };
     try {
-        const info = await stat(path);
+        const root = await realpath(folder);
+        const file = await realpath(path);
+        const rel = relative(root, file);
+        if (!rel || rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel))
+            return { error: `path is outside the attachment folder (${root}). Put the file there, or send it as base64 data` };
+        const info = await stat(file);
         if (!info.isFile()) return { error: "path is not a regular file" };
         if (info.size > MAX_FILE_BYTES) return { error: "file is larger than 500 MB" };
-        return { name: basename(path), data: await readFileAsync(path) };
+        return { name: basename(file), data: await readFileAsync(file) };
     } catch (err: any) {
         return { error: err?.code === "ENOENT" ? "file not found" : String(err?.message ?? err) };
     }

@@ -10,6 +10,7 @@
  */
 
 import { bool, channel, content, discordError, GatewayError, id, int, Native, Params, serializeMessage, setReadMarker, sleep } from "../util";
+import { Settings } from "@api/Settings";
 import { CloudUploadPlatform } from "@vencord/discord-types/enums";
 import { findLazy } from "@webpack";
 import { Constants, ReadStateStore, RestAPI, SnowflakeUtils } from "@webpack/common";
@@ -50,7 +51,7 @@ async function toFile(a: AttachmentInput, i: number): Promise<File> {
     if (!a || typeof a !== "object") throw new GatewayError("bad_request", `attachments[${i}] must be an object`);
     let bytes: Uint8Array, name = a.filename;
     if (typeof a.path === "string") {
-        const res = await Native.readFile(a.path);
+        const res = await Native.readFile(a.path, Settings.plugins.ClientGateway?.attachmentFolder ?? "");
         if ("error" in res) throw new GatewayError("bad_request", `attachments[${i}]: ${res.error}`);
         bytes = res.data;
         name ??= res.name;

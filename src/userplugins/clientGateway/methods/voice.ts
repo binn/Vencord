@@ -219,6 +219,15 @@ export const voiceMethods = {
     },
 };
 
+/**
+ * Methods that can put your mic into a call: joining, unmuting, switching the input device or mode,
+ * or raising the input volume. They need the "Allow voice" setting. voice.leave and
+ * voice.setUserAudio (only what you hear) stay available so a program can always get you out.
+ */
+export const VOICE_CONTROL_METHODS = new Set([
+    "voice.join", "voice.setSelf", "voice.setDevice", "voice.setVolume", "voice.setMode",
+]);
+
 export const VOICE_WRITE_METHODS = new Set([
     "voice.join", "voice.leave", "voice.setSelf",
     "voice.setDevice", "voice.setVolume", "voice.setMode", "voice.setUserAudio",

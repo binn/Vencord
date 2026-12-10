@@ -54,7 +54,7 @@ import { presenceMethods } from "./methods/presence";
 import { OUTREACH_METHODS, socialMethods } from "./methods/social";
 import { THREAD_WRITE_METHODS, threadMethods } from "./methods/threads";
 import { VIDEO_METHODS, videoMethods } from "./methods/video";
-import { VOICE_WRITE_METHODS, voiceMethods } from "./methods/voice";
+import { VOICE_CONTROL_METHODS, VOICE_WRITE_METHODS, voiceMethods } from "./methods/voice";
 import type { GatewayRequest, GatewayResponse } from "./native";
 import { Action, ActionKind, SpamGuard, SpamLimits } from "./safety";
 import { ROUTES } from "./routes";
@@ -133,6 +133,16 @@ const settings = definePluginSettings({
         description: "Allow moderation: kick, ban, timeout, add/remove roles, change nicknames, edit channels. Only where you already have the permission.",
         default: false,
     },
+    allowVoice: {
+        type: OptionType.BOOLEAN,
+        description: "Allow voice: let programs join calls, unmute you, or change your mic device, mode or input volume. Leaving a call and per-person volume always work.",
+        default: false,
+    },
+    attachmentFolder: {
+        type: OptionType.STRING,
+        description: "Attachment folder: files sent by path must be inside this folder. Empty = ClientGateway/uploads in your user folder. Files sent as base64 data aren't affected.",
+        default: "",
+    },
     allowVideo: {
         type: OptionType.BOOLEAN,
         description: "Allow camera & screenshare: let programs turn your camera on or share your screen in the call you're in. Everyone in the call sees it.",
@@ -178,7 +188,7 @@ const guard = new SpamGuard((): SpamLimits => {
 // ---- methods ---------------------------------------------------------------
 
 const methods: Record<string, (p: Params) => unknown> = {
-    "gateway.info": () => ({
+    "gateway.info": async () => ({
         name: "ClientGateway",
         protocol: PROTOCOL_VERSION,
         features: ["batch", "eventReplay", "spamGuard", "threads", "voice", "moderation", "cache", "rest", "video"],
@@ -186,7 +196,9 @@ const methods: Record<string, (p: Params) => unknown> = {
         readOnly: settings.store.readOnly,
         allowOutreach: settings.store.allowOutreach,
         allowModeration: settings.store.allowModeration,
+        allowVoice: settings.store.allowVoice,
         allowVideo: settings.store.allowVideo,
+        attachmentFolder: await Native.attachmentFolder(settings.store.attachmentFolder),
         spamGuard: settings.store.spamGuard,
         methods: [...Object.keys(methods), "batch", "events.subscribe", "events.unsubscribe"].sort(),
         events: [...EVENT_NAMES],
@@ -280,6 +292,8 @@ async function handle(req: Pick<GatewayRequest, "method" | "params">): Promise<G
         return err("read_only", `${req.method} is blocked: ClientGateway is in read-only mode`);
     if (OUTREACH_METHODS.has(req.method) && !settings.store.allowOutreach)
         return err("disabled", `${req.method} is off. The user can enable "Allow outreach" in ClientGateway settings.`);
+    if (VOICE_CONTROL_METHODS.has(req.method) && !settings.store.allowVoice)
+        return err("disabled", `${req.method} is off. The user can enable "Allow voice" in ClientGateway settings.`);
     if (VIDEO_METHODS.has(req.method) && !settings.store.allowVideo)
         return err("disabled", `${req.method} is off. The user can enable "Allow camera & screenshare" in ClientGateway settings.`);
     if (MODERATION_METHODS.has(req.method) && !settings.store.allowModeration)

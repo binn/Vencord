@@ -60,6 +60,8 @@ One port, two transports:
 | Read-only | off | blocks every method marked ✏️ with `read_only` |
 | Allow outreach | **off** | enables the methods marked 🤝; while off they return `disabled` |
 | Allow moderation | **off** | enables the methods marked 🛡️; while off they return `disabled` |
+| Allow voice | **off** | enables the methods marked 🎙️ (join, unmute, mic device/mode/volume); while off they return `disabled` |
+| Attachment folder | empty = `ClientGateway/uploads` in your user folder | `path` attachments must be inside it |
 | Allow camera & screenshare | **off** | enables the methods marked 🎥; while off they return `disabled` |
 | Local cache | **on** | logs every event and indexes messages for the `cache.*` methods |
 | Spam guard | **on** | see [Spam guard](#spam-guard); each limit is its own setting, 0 turns it off |
@@ -175,7 +177,7 @@ Message lists are always **oldest → newest**.
 | ✏️ `reactions.add` / `reactions.remove` | `channelId`, `messageId`, `emoji` (`"👍"` or `"name:id"`) | `{ ok }` |
 
 **Attachments**: up to 10, each `{ filename?, data? (base64) | path? (absolute local path), contentType?, spoiler?, description? }`.
-`path` is read by the plugin on this PC, and `filename` defaults to the file's name. Files are uploaded through Discord's own uploader, so Discord's size limits for your account apply.
+`path` is read by the plugin on this PC, and `filename` defaults to the file's name. It must point inside the **Attachment folder** (see Settings; `gateway.info` returns it as `attachmentFolder`), after resolving `..` and symlinks; anything else fails with `bad_request`. Network paths are refused. `data` has no such limit. Files are uploaded through Discord's own uploader, so Discord's size limits for your account apply.
 
 **Embeds**: Discord drops `embeds` sent from user accounts, so `messages.send` refuses them with `unsupported`. To post real embeds, create a webhook (Server Settings → Integrations → Webhooks) and use `webhooks.send`. It posts as the webhook, not as you, and doesn't involve your account. `suppressEmbeds` turns off link previews on your own messages.
 
@@ -251,19 +253,22 @@ The file formats are in `PLUGIN_DATA.md` at the repo root.
 ### Voice & calls
 Voice states come from the client: it knows every voice channel in servers it has loaded, and
 DM calls you're part of.
+Methods marked 🎙️ can put your mic into a call, so they return `disabled` until **Allow voice** is
+turned on. `voice.leave` and `voice.setUserAudio` always work.
 | method | params | result |
 |---|---|---|
 | `voice.states` | `channelId` (voice channel or DM) **or** `guildId` | channel: `{ channel, states: [VoiceState] }` · guild: `{ guildId, channels: [{ channel, states }] }` (occupied channels only) |
 | `voice.userState` | `userId` | `{ userId, state: VoiceState \| null }` |
 | `voice.self` | — | `{ channel: Channel \| null, selfMute, selfDeaf }` |
-| ✏️ `voice.join` | `channelId` (voice, stage, DM or group DM) | `voice.self` result. In a DM this starts or joins the call, which rings the other person |
+| ✏️🎙️ `voice.join` | `channelId` (voice, stage, DM or group DM) | `voice.self` result. In a DM this starts or joins the call, which rings the other person |
 | ✏️ `voice.leave` | — | `voice.self` result |
-| ✏️ `voice.setSelf` | `mute?`, `deaf?` (booleans: sets, doesn't toggle) | `voice.self` result |
-| `voice.connection` | — | `{ state, channelId, guildId, hostname, averagePing, lastPing, outboundLossRate, voiceBitrate, codecs: [{ type, name, priority }] }`. Null / empty while not connected |
+| ✏️🎙️ `voice.setSelf` | `mute?`, `deaf?` (booleans: sets, doesn't toggle) | `voice.self` result |
+
+| `voice.connection` | — | `{ state, channelId, guildId, hostname, averagePing, lastPing, outboundLossRate, voiceBitrate, codecs: [{ type, name, priority }] }`. Null / empty while not connected |
 | `voice.devices` | — | `{ input: [{ id, name }], output: [{ id, name }], inputDeviceId, outputDeviceId, inputVolume, outputVolume, mode }` |
-| ✏️ `voice.setDevice` | `input?`, `output?` (device ids from `voice.devices`) | `voice.devices` result |
-| ✏️ `voice.setVolume` | `input?` (0-100), `output?` (0-200) | `voice.devices` result |
-| ✏️ `voice.setMode` | `mode`: `VOICE_ACTIVITY` or `PUSH_TO_TALK` | `voice.devices` result |
+| ✏️🎙️ `voice.setDevice` | `input?`, `output?` (device ids from `voice.devices`) | `voice.devices` result |
+| ✏️🎙️ `voice.setVolume` | `input?` (0-100), `output?` (0-200) | `voice.devices` result |
+| ✏️🎙️ `voice.setMode` | `mode`: `VOICE_ACTIVITY` or `PUSH_TO_TALK` | `voice.devices` result |
 | `voice.userAudio` | `userId` | `{ userId, volume, muted }`: how you hear that person |
 | ✏️ `voice.setUserAudio` | `userId`, `volume?` (0-200), `mute?` | `voice.userAudio` result. Only changes what you hear |
 
