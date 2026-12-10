@@ -1,0 +1,2874 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ClientGateway REST API",
+    "version": "3"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:47823"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/v3/gateway": {
+      "get": {
+        "operationId": "gateway.info",
+        "summary": "Gateway version, features, methods and your own user",
+        "description": "Calls the gateway method `gateway.info`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `gateway.info`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/safety": {
+      "get": {
+        "operationId": "safety.status",
+        "summary": "Spam guard limits and how much of each is used",
+        "description": "Calls the gateway method `safety.status`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `safety.status`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/cache": {
+      "get": {
+        "operationId": "cache.status",
+        "summary": "Local cache location and number of indexed messages",
+        "description": "Calls the gateway method `cache.status`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `cache.status`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/cache/search": {
+      "get": {
+        "operationId": "cache.search",
+        "summary": "Full-text search over cached messages, without asking Discord",
+        "description": "Calls the gateway method `cache.search`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `cache.search`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/cache/messages": {
+      "get": {
+        "operationId": "cache.messages",
+        "summary": "Cached messages of a channel or author, without asking Discord",
+        "description": "Calls the gateway method `cache.messages`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `cache.messages`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/cache/voice-events": {
+      "get": {
+        "operationId": "cache.voiceEvents",
+        "summary": "Call and voice history: joins, leaves, mutes, streams, speaking, calls",
+        "description": "Calls the gateway method `cache.voiceEvents`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `cache.voiceEvents`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/users/{userId}": {
+      "get": {
+        "operationId": "users.get",
+        "summary": "A user",
+        "description": "Calls the gateway method `users.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `users.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds": {
+      "get": {
+        "operationId": "guilds.list",
+        "summary": "Your servers",
+        "description": "Calls the gateway method `guilds.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `guilds.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}": {
+      "get": {
+        "operationId": "guilds.get",
+        "summary": "A server",
+        "description": "Calls the gateway method `guilds.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `guilds.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "guilds.leave",
+        "summary": "Leave a server",
+        "description": "Calls the gateway method `guilds.leave`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `guilds.leave`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/members": {
+      "get": {
+        "operationId": "members.list",
+        "summary": "Members of a server",
+        "description": "Calls the gateway method `members.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `members.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/channels": {
+      "get": {
+        "operationId": "channels.list",
+        "summary": "Channels of a server",
+        "description": "Calls the gateway method `channels.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `channels.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}": {
+      "get": {
+        "operationId": "channels.get",
+        "summary": "A channel",
+        "description": "Calls the gateway method `channels.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `channels.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "channels.edit",
+        "summary": "Edit a channel's name, topic, slowmode or NSFW flag",
+        "description": "Calls the gateway method `channels.edit`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `channels.edit`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/dms": {
+      "get": {
+        "operationId": "dms.list",
+        "summary": "Your DMs and group DMs",
+        "description": "Calls the gateway method `dms.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `dms.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "dms.open",
+        "summary": "Open a DM with a user",
+        "description": "Calls the gateway method `dms.open`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `dms.open`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/dms/lookup": {
+      "post": {
+        "operationId": "dms.lookup",
+        "summary": "Find the DM channels for a list of users",
+        "description": "Calls the gateway method `dms.lookup`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `dms.lookup`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/draft": {
+      "put": {
+        "operationId": "drafts.set",
+        "summary": "Put text in a channel's message box without sending it",
+        "description": "Calls the gateway method `drafts.set`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `drafts.set`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/navigation": {
+      "post": {
+        "operationId": "navigation.open",
+        "summary": "Show a channel or message in the Discord window",
+        "description": "Calls the gateway method `navigation.open`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `navigation.open`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/unreads": {
+      "get": {
+        "operationId": "unreads.list",
+        "summary": "Channels with unread messages",
+        "description": "Calls the gateway method `unreads.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `unreads.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/unreads/messages": {
+      "get": {
+        "operationId": "unreads.messages",
+        "summary": "The unread messages themselves",
+        "description": "Calls the gateway method `unreads.messages`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `unreads.messages`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/inbox/mentions": {
+      "get": {
+        "operationId": "inbox.mentions",
+        "summary": "Inbox → Mentions",
+        "description": "Calls the gateway method `inbox.mentions`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `inbox.mentions`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/notifications": {
+      "get": {
+        "operationId": "notifications.summary",
+        "summary": "A summary of everything waiting for you",
+        "description": "Calls the gateway method `notifications.summary`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `notifications.summary`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/message-requests": {
+      "get": {
+        "operationId": "messageRequests.list",
+        "summary": "Pending message requests",
+        "description": "Calls the gateway method `messageRequests.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `messageRequests.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/read": {
+      "post": {
+        "operationId": "readState.markRead",
+        "summary": "Mark a channel read",
+        "description": "Calls the gateway method `readState.markRead`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `readState.markRead`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/unread": {
+      "post": {
+        "operationId": "readState.markUnread",
+        "summary": "Mark a channel unread from a message",
+        "description": "Calls the gateway method `readState.markUnread`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `readState.markUnread`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/messages": {
+      "get": {
+        "operationId": "messages.list",
+        "summary": "Message history of a channel",
+        "description": "Calls the gateway method `messages.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `messages.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "messages.send",
+        "summary": "Send a message",
+        "description": "Calls the gateway method `messages.send`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `messages.send`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/messages/{messageId}": {
+      "get": {
+        "operationId": "messages.get",
+        "summary": "One message",
+        "description": "Calls the gateway method `messages.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `messages.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "messages.edit",
+        "summary": "Edit your message",
+        "description": "Calls the gateway method `messages.edit`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `messages.edit`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "messages.delete",
+        "summary": "Delete a message",
+        "description": "Calls the gateway method `messages.delete`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `messages.delete`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/messages/search": {
+      "get": {
+        "operationId": "messages.search",
+        "summary": "Discord's own message search",
+        "description": "Calls the gateway method `messages.search`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `messages.search`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/pins": {
+      "get": {
+        "operationId": "pins.list",
+        "summary": "Pinned messages",
+        "description": "Calls the gateway method `pins.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `pins.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/pins/{messageId}": {
+      "put": {
+        "operationId": "messages.pin",
+        "summary": "Pin a message",
+        "description": "Calls the gateway method `messages.pin`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `messages.pin`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "messages.unpin",
+        "summary": "Unpin a message",
+        "description": "Calls the gateway method `messages.unpin`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `messages.unpin`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/typing": {
+      "post": {
+        "operationId": "typing.start",
+        "summary": "Show the typing indicator",
+        "description": "Calls the gateway method `typing.start`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `typing.start`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/messages/{messageId}/reactions/{emoji}": {
+      "put": {
+        "operationId": "reactions.add",
+        "summary": "Add your reaction",
+        "description": "Calls the gateway method `reactions.add`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "emoji",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `reactions.add`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "reactions.remove",
+        "summary": "Remove your reaction",
+        "description": "Calls the gateway method `reactions.remove`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "emoji",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `reactions.remove`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/webhooks/send": {
+      "post": {
+        "operationId": "webhooks.send",
+        "summary": "Post through a webhook URL",
+        "description": "Calls the gateway method `webhooks.send`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `webhooks.send`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/threads": {
+      "get": {
+        "operationId": "threads.list",
+        "summary": "Threads or forum posts of a channel",
+        "description": "Calls the gateway method `threads.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `threads.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "threads.create",
+        "summary": "Create a thread or forum post",
+        "description": "Calls the gateway method `threads.create`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `threads.create`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/channels/{channelId}/tags": {
+      "get": {
+        "operationId": "forums.tags",
+        "summary": "Tags of a forum channel",
+        "description": "Calls the gateway method `forums.tags`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `forums.tags`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/threads/{threadId}": {
+      "get": {
+        "operationId": "threads.get",
+        "summary": "A thread",
+        "description": "Calls the gateway method `threads.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `threads.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "threads.setArchived",
+        "summary": "Archive, unarchive, lock or unlock a thread",
+        "description": "Calls the gateway method `threads.setArchived`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `threads.setArchived`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/threads/{threadId}/members/me": {
+      "put": {
+        "operationId": "threads.join",
+        "summary": "Join a thread",
+        "description": "Calls the gateway method `threads.join`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `threads.join`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "threads.leave",
+        "summary": "Leave a thread",
+        "description": "Calls the gateway method `threads.leave`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `threads.leave`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/threads/{threadId}/starter-message": {
+      "get": {
+        "operationId": "forums.starterMessage",
+        "summary": "The first message of a forum post",
+        "description": "Calls the gateway method `forums.starterMessage`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `forums.starterMessage`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/presence": {
+      "get": {
+        "operationId": "presence.search",
+        "summary": "Who is playing a game",
+        "description": "Calls the gateway method `presence.search`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `presence.search`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/presence/{userId}": {
+      "get": {
+        "operationId": "presence.get",
+        "summary": "A user's status and activities",
+        "description": "Calls the gateway method `presence.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `presence.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/games": {
+      "get": {
+        "operationId": "games.list",
+        "summary": "Games your friends and servers are playing",
+        "description": "Calls the gateway method `games.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `games.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/presence/status": {
+      "put": {
+        "operationId": "presence.setStatus",
+        "summary": "Set your status",
+        "description": "Calls the gateway method `presence.setStatus`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `presence.setStatus`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/presence/custom-status": {
+      "put": {
+        "operationId": "presence.setCustomStatus",
+        "summary": "Set or clear your custom status",
+        "description": "Calls the gateway method `presence.setCustomStatus`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `presence.setCustomStatus`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/relationships": {
+      "get": {
+        "operationId": "relationships.list",
+        "summary": "Friends, requests and blocks",
+        "description": "Calls the gateway method `relationships.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `relationships.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "relationships.sendRequest",
+        "summary": "Send a friend request",
+        "description": "Calls the gateway method `relationships.sendRequest`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `relationships.sendRequest`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/relationships/{userId}": {
+      "put": {
+        "operationId": "relationships.accept",
+        "summary": "Accept a friend request",
+        "description": "Calls the gateway method `relationships.accept`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `relationships.accept`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "relationships.remove",
+        "summary": "Remove a friend, request or block",
+        "description": "Calls the gateway method `relationships.remove`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `relationships.remove`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/blocks/{userId}": {
+      "put": {
+        "operationId": "relationships.block",
+        "summary": "Block a user",
+        "description": "Calls the gateway method `relationships.block`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `relationships.block`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/notes": {
+      "get": {
+        "operationId": "notes.list",
+        "summary": "Your notes on users",
+        "description": "Calls the gateway method `notes.list`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `notes.list`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/invites/{code}": {
+      "get": {
+        "operationId": "invites.get",
+        "summary": "Look at an invite",
+        "description": "Calls the gateway method `invites.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `invites.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "invites.join",
+        "summary": "Join a server through an invite",
+        "description": "Calls the gateway method `invites.join`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `invites.join`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/profile": {
+      "patch": {
+        "operationId": "profile.update",
+        "summary": "Edit your display name, bio or pronouns",
+        "description": "Calls the gateway method `profile.update`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `profile.update`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/members/{userId}": {
+      "delete": {
+        "operationId": "members.kick",
+        "summary": "Kick a member",
+        "description": "Calls the gateway method `members.kick`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `members.kick`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/bans/{userId}": {
+      "put": {
+        "operationId": "members.ban",
+        "summary": "Ban a user",
+        "description": "Calls the gateway method `members.ban`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `members.ban`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "members.unban",
+        "summary": "Unban a user",
+        "description": "Calls the gateway method `members.unban`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `members.unban`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/members/{userId}/timeout": {
+      "put": {
+        "operationId": "members.timeout",
+        "summary": "Time a member out, or end their timeout",
+        "description": "Calls the gateway method `members.timeout`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `members.timeout`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/members/{userId}/nick": {
+      "put": {
+        "operationId": "members.setNick",
+        "summary": "Change a member's nickname",
+        "description": "Calls the gateway method `members.setNick`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `members.setNick`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/guilds/{guildId}/members/{userId}/roles/{roleId}": {
+      "put": {
+        "operationId": "roles.add",
+        "summary": "Give a member a role",
+        "description": "Calls the gateway method `roles.add`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `roles.add`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "roles.remove",
+        "summary": "Take a role from a member",
+        "description": "Calls the gateway method `roles.remove`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "guildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `roles.remove`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice": {
+      "get": {
+        "operationId": "voice.self",
+        "summary": "Your voice connection: channel, mute and deafen",
+        "description": "Calls the gateway method `voice.self`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.self`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "voice.setSelf",
+        "summary": "Mute or deafen yourself",
+        "description": "Calls the gateway method `voice.setSelf`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `voice.setSelf`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/channel": {
+      "put": {
+        "operationId": "voice.join",
+        "summary": "Join a voice channel or call",
+        "description": "Calls the gateway method `voice.join`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `voice.join`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "voice.leave",
+        "summary": "Leave the voice channel or call",
+        "description": "Calls the gateway method `voice.leave`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.leave`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/states": {
+      "get": {
+        "operationId": "voice.states",
+        "summary": "Who is in a voice channel, or in every voice channel of a server",
+        "description": "Calls the gateway method `voice.states`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.states`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/connection": {
+      "get": {
+        "operationId": "voice.connection",
+        "summary": "Connection state, ping, loss, codecs and bitrate",
+        "description": "Calls the gateway method `voice.connection`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.connection`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/devices": {
+      "get": {
+        "operationId": "voice.devices",
+        "summary": "Microphones, speakers, volumes and input mode",
+        "description": "Calls the gateway method `voice.devices`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.devices`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "voice.setDevice",
+        "summary": "Choose the microphone or speaker",
+        "description": "Calls the gateway method `voice.setDevice`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `voice.setDevice`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/volume": {
+      "put": {
+        "operationId": "voice.setVolume",
+        "summary": "Set microphone or speaker volume",
+        "description": "Calls the gateway method `voice.setVolume`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `voice.setVolume`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/mode": {
+      "put": {
+        "operationId": "voice.setMode",
+        "summary": "Switch between voice activity and push to talk",
+        "description": "Calls the gateway method `voice.setMode`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `voice.setMode`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/users/{userId}": {
+      "get": {
+        "operationId": "voice.userState",
+        "summary": "Where a user is connected",
+        "description": "Calls the gateway method `voice.userState`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.userState`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/users/{userId}/audio": {
+      "get": {
+        "operationId": "voice.userAudio",
+        "summary": "How loud a user is for you",
+        "description": "Calls the gateway method `voice.userAudio`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The result of `voice.userAudio`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "voice.setUserAudio",
+        "summary": "Set a user's volume for you, or mute them for you",
+        "description": "Calls the gateway method `voice.setUserAudio`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `voice.setUserAudio`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/camera": {
+      "get": {
+        "operationId": "camera.get",
+        "summary": "Your camera: on or off, selected device, available devices",
+        "description": "Calls the gateway method `camera.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `camera.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "camera.set",
+        "summary": "Turn your camera on or off, or choose the camera",
+        "description": "Calls the gateway method `camera.set`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `camera.set`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/screenshare": {
+      "get": {
+        "operationId": "screenshare.get",
+        "summary": "Whether you are sharing, and who is sharing in your call",
+        "description": "Calls the gateway method `screenshare.get`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `screenshare.get`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "screenshare.start",
+        "summary": "Share a screen or window in the current call",
+        "description": "Calls the gateway method `screenshare.start`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The result of `screenshare.start`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "screenshare.stop",
+        "summary": "Stop sharing",
+        "description": "Calls the gateway method `screenshare.stop`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `screenshare.stop`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v3/voice/screenshare/sources": {
+      "get": {
+        "operationId": "screenshare.sources",
+        "summary": "Screens and windows that can be shared",
+        "description": "Calls the gateway method `screenshare.sources`. Its params and result are documented in PROTOCOL.md.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The result of `screenshare.sources`"
+          },
+          "default": {
+            "description": "A gateway error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    }
+  }
+}
