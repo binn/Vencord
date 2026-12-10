@@ -1,0 +1,44 @@
+.vc-rewind-popout {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 360px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--background-surface-high);
+    box-shadow: var(--shadow-high);
+    color: var(--text-default);
+}
+
+.vc-rewind-empty {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.vc-rewind-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+.vc-rewind-times > :first-child {
+    color: var(--text-default);
+    font-weight: 600;
+}
+
+.vc-rewind-slider {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--brand-500);
+    cursor: pointer;
+}
+
+.vc-rewind-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
