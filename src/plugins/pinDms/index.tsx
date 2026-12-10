@@ -12,13 +12,15 @@ import { Devs } from "@utils/constants";
 import { classes } from "@utils/misc";
 import definePlugin, { OptionType, StartAt } from "@utils/types";
 import { Channel } from "@vencord/discord-types";
+import { ChannelType } from "@vencord/discord-types/enums";
 import { findCssClassesLazy, findStoreLazy } from "@webpack";
 import { Clickable, ContextMenuApi, FluxDispatcher, Menu, React } from "@webpack/common";
 
+import { ClosedPins } from "./components/ClosedPins";
 import { contextMenus } from "./components/contextMenu";
 import { openCategoryModal, requireSettingsModal } from "./components/CreateCategoryModal";
 import { DEFAULT_CHUNK_SIZE } from "./constants";
-import { canMoveCategory, canMoveCategoryInDirection, Category, categoryLen, collapseCategory, getAllUncollapsedChannels, getCategoryByIndex, getSections, init, isPinned, moveCategory, removeCategory, usePinnedDms } from "./data";
+import { canMoveCategory, canMoveCategoryInDirection, Category, categoryLen, collapseCategory, getAllUncollapsedChannels, getCategoryByIndex, getSections, init, isPinned, moveCategory, rememberClosedDm, removeCategory, usePinnedDms } from "./data";
 
 interface ChannelComponentProps {
     children: React.ReactNode,
@@ -62,6 +64,14 @@ export const settings = definePluginSettings({
     userBasedCategoryList: {
         type: OptionType.CUSTOM,
         default: {} as Record<string, Category[]>
+    },
+    closedDmRecipients: {
+        type: OptionType.CUSTOM,
+        default: {} as Record<string, string>
+    },
+    closedPins: {
+        type: OptionType.COMPONENT,
+        component: ErrorBoundary.wrap(ClosedPins, { noop: true })
     }
 });
 
@@ -169,6 +179,11 @@ export default definePlugin({
     start: init,
     flux: {
         CONNECTION_OPEN: init,
+        CHANNEL_DELETE({ channel }: { channel: Channel; }) {
+            const userId = channel?.recipients?.[0];
+            if (channel?.type === ChannelType.DM && userId && isPinned(channel.id))
+                rememberClosedDm(channel.id, userId);
+        }
     },
 
     usePinnedDms,

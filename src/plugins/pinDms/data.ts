@@ -5,8 +5,10 @@
  */
 
 import { PinOrder, PrivateChannelSortStore, settings } from "@plugins/pinDms";
+import { Logger } from "@utils/Logger";
 import { useForceUpdater } from "@utils/react";
-import { UserStore } from "@webpack/common";
+import { ChannelType } from "@vencord/discord-types/enums";
+import { Constants, RestAPI, UserStore } from "@webpack/common";
 
 export interface Category {
     id: string;
@@ -29,7 +31,7 @@ export async function init() {
 
 export function usePinnedDms() {
     forceUpdateDms = useForceUpdater();
-    settings.use(["pinOrder", "canCollapseDmSection", "dmSectionCollapsed", "userBasedCategoryList"]);
+    settings.use(["pinOrder", "canCollapseDmSection", "dmSectionCollapsed", "userBasedCategoryList", "closedDmRecipients"]);
 }
 
 export function getCategory(id: string) {
@@ -72,6 +74,30 @@ export function collapseCategory(id: string, value = true) {
     if (category == null) return;
 
     category.collapsed = value;
+}
+
+// Closed DMs
+// A closed DM is gone from ChannelStore, so its recipient is saved to be able to show and reopen it
+export function rememberClosedDm(channelId: string, userId: string) {
+    settings.store.closedDmRecipients = { ...settings.store.closedDmRecipients, [channelId]: userId };
+}
+
+const attemptedFetches = new Set<string>();
+
+export function fetchOnce(key: string, fetch: () => Promise<unknown>) {
+    if (attemptedFetches.has(key)) return;
+    attemptedFetches.add(key);
+
+    fetch().catch(e => new Logger("PinDMs").warn("Failed to fetch", key, e));
+}
+
+// For pins that were closed before their recipient was saved
+export function fetchClosedDmRecipient(channelId: string) {
+    fetchOnce(channelId, async () => {
+        const { body } = await RestAPI.get({ url: Constants.Endpoints.CHANNEL(channelId) });
+        const userId = body.recipients?.[0]?.id;
+        if (body.type === ChannelType.DM && userId) rememberClosedDm(channelId, userId);
+    });
 }
 
 // Utils
