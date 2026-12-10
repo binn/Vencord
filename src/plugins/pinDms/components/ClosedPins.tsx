@@ -25,8 +25,8 @@ export function ClosedPins() {
         () => closed.map(id => {
             const user = UserStore.getUser(closedDmRecipients[id]);
             return user ? getUniqueUsername(user) : "";
-        }).join()
-    ).split(",");
+        }).join("\n")
+    ).split("\n");
 
     useEffect(() => {
         for (const id of closed) {

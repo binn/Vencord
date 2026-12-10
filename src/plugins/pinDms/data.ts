@@ -93,6 +93,8 @@ export function fetchOnce(key: string, fetch: () => Promise<unknown>) {
 
 // For pins that were closed before their recipient was saved
 export function fetchClosedDmRecipient(channelId: string) {
+    // Channel ids are snowflakes; never put anything else into the request path
+    if (!/^\d+$/.test(channelId)) return;
     fetchOnce(channelId, async () => {
         const { body } = await RestAPI.get({ url: Constants.Endpoints.CHANNEL(channelId) });
         const userId = body.recipients?.[0]?.id;
