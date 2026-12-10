@@ -80,6 +80,7 @@ export const moderationMethods = {
     "roles.add": async (p: Params) => {
         const guildId = id(p, "guildId");
         const userId = id(p, "userId");
+        if (userId === UserStore.getCurrentUser()?.id) throw new GatewayError("bad_request", "Refusing to change your own roles");
         guildWith(guildId, "MANAGE_ROLES", "Manage Roles");
         await RestAPI.put(withReason(p, { url: `/guilds/${guildId}/members/${userId}/roles/${id(p, "roleId")}` }) as any).catch(discordError);
         return { ok: true };
@@ -88,6 +89,7 @@ export const moderationMethods = {
     "roles.remove": async (p: Params) => {
         const guildId = id(p, "guildId");
         const userId = id(p, "userId");
+        if (userId === UserStore.getCurrentUser()?.id) throw new GatewayError("bad_request", "Refusing to change your own roles");
         guildWith(guildId, "MANAGE_ROLES", "Manage Roles");
         await RestAPI.del(withReason(p, { url: `/guilds/${guildId}/members/${userId}/roles/${id(p, "roleId")}` }) as any).catch(discordError);
         return { ok: true };

@@ -123,4 +123,5 @@ export const videoMethods = {
 };
 
 /** Everyone in the call sees these, so they need the "Allow camera & screenshare" setting. */
-export const VIDEO_METHODS = new Set(["camera.set", "screenshare.start", "screenshare.stop"]);
+// screenshare.sources is here too: it lists your open window titles, so it needs the same opt-in.
+export const VIDEO_METHODS = new Set(["camera.set", "screenshare.sources", "screenshare.start", "screenshare.stop"]);
