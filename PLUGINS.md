@@ -1,8 +1,18 @@
 # My Vencord plugins and changes
 
-Everything here lives in this checkout. The plugins are in `src/userplugins/` (not tracked by git, see [FORK_HANDOFF.md](FORK_HANDOFF.md)); two upstream plugins are modified in place. Each plugin folder has its own `README.md`. Data formats and file locations are in [PLUGIN_DATA.md](PLUGIN_DATA.md).
+This is binn's fork of Vencord ([binn/Vencord](https://github.com/binn/Vencord)), kept in sync with upstream [Vendicated/Vencord](https://github.com/Vendicated/Vencord). The plugins are in `src/userplugins/`, which this fork tracks in git; two upstream plugins are modified in place. Each plugin folder has its own `README.md`. Data formats and file locations are in [PLUGIN_DATA.md](PLUGIN_DATA.md).
 
 Build with `pnpm build --dev`. Plugins with a `native.ts` need a full Discord restart to load; the rest load with Ctrl+R.
+
+## Keeping up with upstream
+
+Run `.\update-fork.ps1` from the repo root. It merges the latest upstream `main`, reinstalls, builds and pushes to the fork. `-NoPush` skips the push. It stops if you have uncommitted changes or if the merge conflicts.
+
+Remotes: `origin` is upstream (Vendicated/Vencord), `fork` is binn/Vencord. Everything lives on `main`.
+
+## Adding a plugin
+
+Make a folder in `src/userplugins/<name>/` with an `index.ts` or `index.tsx`, build, and commit it. It is tracked automatically. Add a row to the table below.
 
 ## Plugins
 
@@ -30,7 +40,7 @@ Build with `pnpm build --dev`. Plugins with a `native.ts` need a full Discord re
 | **PinDMs** (`src/plugins/pinDms`) | Remembers who a pinned DM was with when it is closed, and lists closed pinned DMs in the plugin's settings with **Open** and **Unpin** buttons. New file `components/ClosedPins.tsx`; edits in `data.ts`, `index.tsx`, `styles.css` | A closed pinned DM could not be reopened from Discord, because only its channel id was saved |
 | **XSOverlay** (`src/plugins/xsOverlay/index.tsx`) | 60 second reconnect backoff in `sendToOverlay` | Without it the plugin retried a dead socket constantly and cost CPU |
 
-Both are uncommitted edits to tracked files, so they are the only parts that can conflict when updating from upstream.
+These are the only parts that can conflict when updating from upstream.
 
 ## Not yet run in Discord
 
