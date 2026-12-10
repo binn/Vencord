@@ -1,0 +1,38 @@
+.vc-dmhistory-closed {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    height: 42px;
+    margin: 1px 8px;
+    padding: 0 8px;
+    border-radius: 8px;
+    color: var(--channels-default);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.vc-dmhistory-closed:hover {
+    background: var(--background-modifier-hover);
+    opacity: 0.8;
+}
+
+.vc-dmhistory-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    filter: grayscale(1);
+}
+
+.vc-dmhistory-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-dmhistory-icon {
+    flex-shrink: 0;
+}
