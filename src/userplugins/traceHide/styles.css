@@ -1,0 +1,240 @@
+.vc-tracehide-icon {
+    position: relative;
+    display: flex;
+}
+
+/* Off: inherits the top bar's own icon color (--icon-muted / hover states).
+   On: Discord's brand icon token, so it follows the active client theme. */
+.vc-tracehide-icon[data-hiding="true"] {
+    color: var(--icon-brand, var(--brand-500));
+}
+
+.vc-tracehide-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: var(--badge-notification-background, var(--status-danger));
+    color: var(--white, #fff);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+.vc-tracehide-badge[data-dot="true"] {
+    min-width: 8px;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    top: -2px;
+    right: -2px;
+}
+
+.vc-tracehide-popout {
+    position: relative;
+    width: 360px;
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--background-floating, var(--background-base-lowest, #111214));
+    box-shadow: var(--elevation-high, 0 8px 16px rgb(0 0 0 / 24%));
+    color: var(--text-default, #dbdee1);
+}
+
+.vc-tracehide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-subtle, rgb(255 255 255 / 6%));
+}
+
+.vc-tracehide-title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.vc-tracehide-popout button,
+.vc-tracehide-settings button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.vc-tracehide-toggle {
+    padding: 4px 12px !important;
+    border-radius: 12px;
+    background: var(--background-mod-strong, rgb(255 255 255 / 10%)) !important;
+    font-weight: 600;
+}
+
+.vc-tracehide-toggle[data-on="true"] {
+    background: var(--control-primary-background-default, var(--brand-500)) !important;
+    color: var(--control-primary-text-default, var(--white)) !important;
+}
+
+.vc-tracehide-body {
+    overflow-y: auto;
+    padding: 6px 8px 10px;
+    transition: filter 0.15s;
+}
+
+.vc-tracehide-blurred {
+    filter: blur(14px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.vc-tracehide-cover {
+    position: absolute;
+    inset: 49px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.vc-tracehide-cover button {
+    padding: 6px 14px !important;
+    border-radius: 4px;
+    background: var(--background-mod-strong, rgb(255 255 255 / 10%)) !important;
+}
+
+.vc-tracehide-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 6px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted, #949ba4);
+}
+
+.vc-tracehide-actions button {
+    margin-left: 8px;
+    font-size: 12px;
+    text-transform: none;
+    color: var(--text-link, #00a8fc) !important;
+}
+
+.vc-tracehide-empty {
+    padding: 6px;
+    font-size: 13px;
+    color: var(--text-muted, #949ba4);
+}
+
+.vc-tracehide-row,
+.vc-tracehide-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 6px !important;
+    border-radius: 4px;
+    text-align: left;
+}
+
+.vc-tracehide-row:hover,
+.vc-tracehide-entry:hover {
+    background: var(--background-mod-subtle, rgb(255 255 255 / 4%)) !important;
+}
+
+.vc-tracehide-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.vc-tracehide-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-tracehide-id {
+    margin-left: 6px;
+    font-size: 12px;
+    color: var(--text-muted, #949ba4);
+}
+
+.vc-tracehide-count {
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--badge-notification-background, var(--status-danger));
+    color: var(--white, #fff);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+.vc-tracehide-entry {
+    align-items: flex-start;
+}
+
+.vc-tracehide-entry[data-read="true"] {
+    opacity: 0.6;
+}
+
+.vc-tracehide-entry-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.vc-tracehide-entry-meta {
+    font-size: 12px;
+    color: var(--text-muted, #949ba4);
+}
+
+.vc-tracehide-entry-content {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.vc-tracehide-unhide {
+    padding: 4px 10px !important;
+    border-radius: 4px;
+    background: var(--background-mod-strong, rgb(255 255 255 / 10%)) !important;
+}
+
+.vc-tracehide-settings .vc-tracehide-row {
+    padding: 6px 0 !important;
+}
+
+/* Panic button: bottom-left of every Settings page, above Discord's layers. */
+.vc-tracehide-panic {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 2147483000;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--control-critical-primary-background-default, var(--status-danger));
+    color: var(--control-critical-primary-text-default, var(--white));
+    font: 700 14px/1.2 var(--font-primary, sans-serif);
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+    cursor: pointer;
+}
+
+.vc-tracehide-panic:hover {
+    filter: brightness(1.1);
+}
