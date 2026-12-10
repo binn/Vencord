@@ -1,0 +1,145 @@
+.vc-rlu-icon {
+    position: relative;
+    display: flex;
+}
+
+.vc-rlu-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: var(--badge-notification-background);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+.vc-rlu-popout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 440px;
+    max-height: 75vh;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--background-surface-high);
+    color: var(--text-default);
+    box-shadow: var(--shadow-high);
+}
+
+.vc-rlu-empty {
+    padding: 24px 0;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.vc-rlu-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--background-base-lower);
+}
+
+.vc-rlu-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.vc-rlu-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.vc-rlu-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-rlu-count {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.vc-rlu-action {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--background-modifier-hover);
+    color: var(--text-default);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.vc-rlu-action:hover {
+    background: var(--background-modifier-active);
+}
+
+.vc-rlu-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 260px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.vc-rlu-message {
+    padding: 2px 6px;
+    border-left: 2px solid transparent;
+    overflow-wrap: anywhere;
+}
+
+.vc-rlu-message[data-unread="true"] {
+    border-left-color: var(--status-danger);
+    background: var(--background-modifier-hover);
+}
+
+.vc-rlu-author {
+    margin-right: 6px;
+    font-weight: 600;
+}
+
+.vc-rlu-time {
+    margin-right: 6px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.vc-rlu-extra {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.vc-rlu-reply {
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--background-base-low);
+    color: var(--text-default);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.vc-rlu-reply:focus {
+    outline: none;
+    border-color: var(--text-brand);
+}
