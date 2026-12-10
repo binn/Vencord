@@ -1,0 +1,4 @@
+/* Quest promo card in the user panel (bottom-left, above your name). */
+section[class*="panels_"] > [class*="mask_"]:has([class*="questPromoContent_"], [class*="heroAsset_"], [class*="questRewardTile"]) {
+    display: none !important;
+}
