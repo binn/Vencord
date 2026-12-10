@@ -380,9 +380,22 @@ async function sendToOverlay(notif: NotificationObject) {
         jsonData: JSON.stringify(notif),
         rawData: null
     };
-    if (socket.readyState !== socket.OPEN) await start();
+    if (socket?.readyState !== WebSocket.OPEN) {
+        // XSOverlay usually isn't running. Don't open a socket and wait 3 s for every notification:
+        // after a failed attempt, skip notifications for a minute.
+        if (Date.now() - lastConnectFailure < RECONNECT_BACKOFF_MS) return;
+        try {
+            await start();
+        } catch {
+            lastConnectFailure = Date.now();
+            return;
+        }
+    }
     socket.send(JSON.stringify(apiObject));
 }
+
+const RECONNECT_BACKOFF_MS = 60_000;
+let lastConnectFailure = 0;
 
 function shouldNotify(message: Message, channel: string) {
     const currentUser = UserStore.getCurrentUser();
